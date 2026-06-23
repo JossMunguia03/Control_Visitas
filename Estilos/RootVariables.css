@@ -1,0 +1,41 @@
+@font-face {
+    font-family: 'Gotham-Black';
+    src: url('../Fuentes/Gotham-Black.otf');
+}
+ 
+@font-face {
+    font-family: 'Gotham-Book';
+    src: url('../Fuentes/Gotham-Book.otf');
+}
+ 
+@font-face {
+    font-family: 'Gotham-Medium';
+    src: url('../Fuentes/Gotham-Medium.otf');
+}
+ 
+:root {
+    --Azulito: #a5d4e6;
+    --Magenta: #89097a;
+    --Naranja: #e98505;
+    --VerdePopis: #8ab93c;
+    --AzulRaro: #147c84;
+    --AzulOsc: #2C4C5C;
+    --AzulFuerte: #04235c;
+    --Rojo: #bc1f00;
+    --Blacki: #341634;
+    --LetrasMenu: #F0f6f8;
+    --FuenteBlack: Gotham-Black;
+    --FuenteMedium: Gotham-Medium;
+    --FuenteBook: Gotham-Book;
+ 
+    /* CSS HEX */
+    --GrisPrimario: #c6bbb2;
+    --GrisOscuro: #46505c;
+    --Azulito: #44b7c8;
+    --Azulote: #1759d4;
+    --Negro: #151c19;
+    --GrisNatural: #918d87;
+    --AzulNavio: #1246a1;
+    --VerdeDeslavado: #498a97;
+    --RojoDeslavado: #b74e58;
+}

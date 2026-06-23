@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Control de Visitas</title>
+    <link rel="stylesheet" href="Estilos/RootVariables.css">
+    <link rel="stylesheet" href="Estilos/styles.css">
+    <!-- SweetAlert2 - Carga inteligente: primero local, luego CDN -->
+    <script>
+        (function() {
+            var swalScript = document.createElement('script');
+            var swalStyles = document.createElement('link');
+            var loaded = false;
+            
+            // Primero intentar cargar desde archivo local (recomendado para redes corporativas)
+            swalScript.src = 'Libraries/sweetalert2.all.min.js';
+            swalScript.onerror = function() {
+                // Si no existe local, intentar CDN alternativo (unpkg)
+                console.warn('⚠️ SweetAlert2 no encontrado localmente. Intentando CDN alternativo...');
+                swalScript.src = 'https://unpkg.com/sweetalert2@11/dist/sweetalert2.all.min.js';
+                swalScript.onerror = function() {
+                    // Último intento con jsdelivr
+                    console.warn('⚠️ CDN alternativo falló. Intentando jsdelivr...');
+                    swalScript.src = 'https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.all.min.js';
+                    swalScript.onerror = function() {
+                        console.error('❌ No se pudo cargar SweetAlert2 desde ningún origen.');
+                        console.error('💡 SOLUCIÓN: Descarga el archivo desde: https://unpkg.com/sweetalert2@11/dist/sweetalert2.all.min.js');
+                        console.error('💡 Guárdalo en la carpeta: Libraries/sweetalert2.all.min.js');
+                        alert('Error: No se pudo cargar SweetAlert2.\n\nPor favor, descarga el archivo desde:\nhttps://unpkg.com/sweetalert2@11/dist/sweetalert2.all.min.js\n\nY guárdalo en: Libraries/sweetalert2.all.min.js');
+                    };
+                    document.head.appendChild(swalScript.cloneNode());
+                };
+                document.head.appendChild(swalScript.cloneNode());
+            };
+            swalScript.onload = function() {
+                if (!loaded) {
+                    loaded = true;
+                    console.log('✅ SweetAlert2 cargado exitosamente');
+                    // Verificar que Swal esté disponible
+                    setTimeout(function() {
+                        if (typeof Swal === 'undefined') {
+                            console.error('❌ Swal no está disponible después de cargar el script');
+                        }
+                    }, 100);
+                }
+            };
+            document.head.appendChild(swalScript);
+        })();
+    </script>
+</head>
+<body>
+    <header class="header">
+        <div class="header-content">
+            <img src="IMG/NUEVO_LOGO.png" alt="Logo" class="logo">
+            <h1 class="header-title">Control de Visitas</h1>
+        </div>
+    </header>
+    
+    <main class="main-content">
+        <div class="content-wrapper">
+            <div class="buttons-container">
+                <button class="btn active" id="btnRegistro">Registro de Visitas</button>
+                <button class="btn" id="btnLista">Lista de Visitas</button>
+            </div>
+            
+            <div class="form-container" id="formRegistro">
+                <form class="registro-form" id="formularioRegistro">
+                    <div class="form-row">
+                        <div class="form-group full-width">
+                            <label for="nombre">Nombre</label>
+                            <input type="text" id="nombre" name="nombre" class="form-input" placeholder="">
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="compania">Compañía</label>
+                            <input type="text" id="compania" name="compania" class="form-input" placeholder="">
+                        </div>
+                        <div class="form-group">
+                            <label for="departamento">Dpto. al que visita</label>
+                            <input type="text" id="departamento" name="departamento" class="form-input" placeholder="">
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="identificacion">N. de Identificación Oficial</label>
+                            <input type="text" id="identificacion" name="identificacion" class="form-input" placeholder="">
+                        </div>
+                        <div class="form-group">
+                            <label for="contacto">Contacto</label>
+                            <input type="text" id="contacto" name="contacto" class="form-input" placeholder="">
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group small-width">
+                            <label for="gafete">Número de Gafete</label>
+                            <input type="text" id="gafete" name="gafete" class="form-input" placeholder="">
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group attachment-group">
+                            <button type="button" class="btn-attachment" id="btnFoto">
+                                <span class="plus-icon">+</span>
+                            </button>
+                            <span class="attachment-label">Adjuntar Foto Visitante</span>
+                            <input type="file" id="fotoVisitante" name="fotoVisitante" accept="image/*" style="display: none;">
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group attachment-group">
+                            <button type="button" class="btn-attachment" id="btnIdentificacion">
+                                <span class="plus-icon">+</span>
+                            </button>
+                            <span class="attachment-label">Adjuntar Identificación Visitante</span>
+                            <input type="file" id="identificacionVisitante" name="identificacionVisitante" accept="image/*" style="display: none;">
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <button type="submit" class="btn-submit">Registrar</button>
+                    </div>
+                </form>
+            </div>
+            
+            <div class="table-container" id="tableLista">
+                <div class="table-wrapper">
+                    <table class="visitas-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>FECHA</th>
+                                <th>NOMBRE</th>
+                                <th>COMPAÑÍA</th>
+                                <th>N. DE SERIE IDENTIFICACIÓN OFICIAL</th>
+                                <th>DEPARTAMENTO AL QUE VISITA</th>
+                                <th>CONTACTO</th>
+                                <th>NÚMERO DE GAFETE</th>
+                                <th>HORA DE ENTRADA</th>
+                                <th>HORA DE SALIDA</th>
+                                <th>¿ENTREGO GAFETE?</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Los datos se cargarán dinámicamente desde la API -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="Functions/main.js"></script>
+</body>
+</html>
+
